@@ -59,7 +59,7 @@ public class AdminController {
 		}
 		else {
 			//Status code : 204 Not found(No_Content)
-			return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Student data not found");
+			return ResponseEntity.status(404).body("Student data not found");
 		}
 	}
 	@GetMapping("/viewallfaculty")

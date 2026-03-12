@@ -1,24 +1,39 @@
 package com.klef.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Certification {
 	@Id
 	private int id;
+	@Column(nullable = false)
 	private String category;
+	@Column(nullable = false)
 	private String company;
+	@Column(nullable = false)
 	private String title;
+	@Column(nullable = false)
 	private String foundation;
+	@Column(nullable = false)
 	private String examtype;
+	@Column(nullable = false, unique = true)
 	private String certificateid;
+	@Column(nullable = false)
 	private String issueddate;
+	@Column(nullable = false)
 	private String expirydate;
+	@Column(nullable = false, unique = true)
 	private String certificateurl;
-	private String status;
+	@Column(nullable = false)
+	private String status; //submitted then faculty will change into accepted or rejected
 	
-	//private Student student;
+	@ManyToOne
+	@JoinColumn(name = "student_id")
+	private Student student;
 	public int getId() {
 		return id;
 	}
@@ -91,11 +106,5 @@ public class Certification {
 	public void setStudent(Student student) {
 		this.student = student;
 	}
-	@Override
-	public String toString() {
-		return "Certification [id=" + id + ", category=" + category + ", company=" + company + ", title=" + title
-				+ ", foundation=" + foundation + ", examtype=" + examtype + ", certificateid=" + certificateid
-				+ ", issueddate=" + issueddate + ", expirydate=" + expirydate + ", certificateurl=" + certificateurl
-				+ ", status=" + status + ", student=" + student + "]";
-	}
+	
 }
