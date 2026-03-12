@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.klef.model.Admin;
+import com.klef.model.Faculty;
 import com.klef.model.Student;
 import com.klef.service.AdminService;
 
@@ -50,7 +51,7 @@ public class AdminController {
 		}
 	}
 	
-	@GetMapping("/viewall")
+	@GetMapping("/viewallstudents")
 	public ResponseEntity<?> viewallstudents() {
 		List<Student> students=adminService.viewAllStudents();
 		if(students.size()>0) {
@@ -61,5 +62,24 @@ public class AdminController {
 			return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Student data not found");
 		}
 	}
-	
+	@GetMapping("/viewallfaculty")
+	public ResponseEntity<?> viewallfaculty() {
+		List<Faculty> faculty=adminService.viewAllFaculty();
+		if(faculty.size()>0) {
+			return ResponseEntity.status(200).body(faculty);
+		}
+		else {
+			//Status code : 204 Not found(No_Content)
+			return ResponseEntity.status(204).body("Faculty data not found");
+		}
+	}
+	@PostMapping("/addfaculty")
+	public ResponseEntity<String> addFaculty(@RequestBody Faculty f) {
+		try {
+			String msg=adminService.addFaculty(f);
+			return ResponseEntity.status(201).body(msg);
+		} catch (Exception e) {
+			return ResponseEntity.status(500).body(e.getMessage());
+		}
+	}
 }
